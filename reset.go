@@ -8,7 +8,7 @@ func (ix *Index) Reset() (err error) {
 }
 
 func (ix *Index) resetInternal(ns string) (err error) {
-	data, err := ix.send(buildPath(resetPath, ns), nil)
+	data, err := ix.send(resetPath, ns, nil)
 	if err != nil {
 		return
 	}

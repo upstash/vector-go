@@ -13,7 +13,7 @@ func (ix *Index) Query(q Query) (scores []VectorScore, err error) {
 }
 
 func (ix *Index) queryInternal(q Query, ns string) (scores []VectorScore, err error) {
-	data, err := ix.sendJson(buildPath(queryPath, ns), q)
+	data, err := ix.sendJson(queryPath, ns, q)
 	if err != nil {
 		return
 	}

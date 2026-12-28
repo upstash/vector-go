@@ -18,7 +18,7 @@ func (h *ResumableQueryHandle) Next(n ResumableQueryNext) (scores []VectorScore,
 		UUID:               h.uuid,
 	}
 
-	data, err := h.index.sendJson(buildPath(resumableQueryNexPath, defaultNamespace), nn)
+	data, err := h.index.sendJson(resumableQueryNexPath, defaultNamespace, nn)
 	if err != nil {
 		return
 	}
@@ -30,7 +30,7 @@ func (h *ResumableQueryHandle) Next(n ResumableQueryNext) (scores []VectorScore,
 // Close stops the resumable query and releases the acquired resources.
 func (h *ResumableQueryHandle) Close() (err error) {
 	e := resumableQueryEnd{UUID: h.uuid}
-	data, err := h.index.sendJson(buildPath(resumableQueryEndPath, defaultNamespace), e)
+	data, err := h.index.sendJson(resumableQueryEndPath, defaultNamespace, e)
 	if err != nil {
 		return
 	}
@@ -49,7 +49,7 @@ func (ix *Index) ResumableQuery(q ResumableQuery) (scores []VectorScore, handle 
 }
 
 func (ix *Index) resumableQueryInternal(q ResumableQuery, ns string) (scores []VectorScore, handle *ResumableQueryHandle, err error) {
-	data, err := ix.sendJson(buildPath(resumableQueryPath, ns), q)
+	data, err := ix.sendJson(resumableQueryPath, ns, q)
 	if err != nil {
 		return
 	}

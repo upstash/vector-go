@@ -15,7 +15,7 @@ func (ix *Index) UpsertMany(u []Upsert) (err error) {
 }
 
 func (ix *Index) upsertInternal(u Upsert, ns string) (err error) {
-	data, err := ix.sendJson(buildPath(upsertPath, ns), u)
+	data, err := ix.sendJson(upsertPath, ns, u)
 	if err != nil {
 		return
 	}
@@ -24,7 +24,7 @@ func (ix *Index) upsertInternal(u Upsert, ns string) (err error) {
 }
 
 func (ix *Index) upsertManyInternal(u []Upsert, ns string) (err error) {
-	data, err := ix.sendJson(buildPath(upsertPath, ns), u)
+	data, err := ix.sendJson(upsertPath, ns, u)
 	if err != nil {
 		return
 	}

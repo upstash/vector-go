@@ -18,7 +18,7 @@ func (ix *Index) Namespace(namespace string) (i *Namespace) {
 
 // ListNamespaces returns the list of names of namespaces.
 func (ix *Index) ListNamespaces() (namespaces []string, err error) {
-	data, err := ix.sendJson(listNamespacesPath, nil)
+	data, err := ix.sendJson(listNamespacesPath, defaultNamespace, nil)
 	if err != nil {
 		return
 	}
@@ -28,7 +28,7 @@ func (ix *Index) ListNamespaces() (namespaces []string, err error) {
 
 // DeleteNamespace deletes the given namespace of index if it exists.
 func (ns *Namespace) DeleteNamespace() error {
-	_, err := ns.index.sendBytes(buildPath(deleteNamespacePath, ns.ns), nil)
+	_, err := ns.index.sendBytes(deleteNamespacePath, ns.ns, nil)
 	return err
 }
 

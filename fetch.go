@@ -10,7 +10,7 @@ func (ix *Index) Fetch(f Fetch) (vectors []Vector, err error) {
 }
 
 func (ix *Index) fetchInternal(f Fetch, ns string) (vectors []Vector, err error) {
-	data, err := ix.sendJson(buildPath(fetchPath, ns), f)
+	data, err := ix.sendJson(fetchPath, ns, f)
 	if err != nil {
 		return
 	}

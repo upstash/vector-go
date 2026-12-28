@@ -7,8 +7,10 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"runtime"
+	"strings"
 )
 
 const (
@@ -79,18 +81,22 @@ type Index struct {
 	headers http.Header
 }
 
-func (ix *Index) sendJson(path string, obj any) (data []byte, err error) {
+func (ix *Index) sendJson(path string, ns string, obj any) (data []byte, err error) {
 	if data, err = json.Marshal(obj); err != nil {
 		return
 	}
-	return ix.sendBytes(path, data)
+	return ix.sendBytes(path, ns, data)
 }
 
-func (ix *Index) sendBytes(path string, obj []byte) (data []byte, err error) {
-	return ix.send(path, bytes.NewReader(obj))
+func (ix *Index) sendBytes(path string, ns string, obj []byte) (data []byte, err error) {
+	return ix.send(path, ns, bytes.NewReader(obj))
 }
 
-func (ix *Index) send(path string, r io.Reader) (data []byte, err error) {
+func (ix *Index) send(path string, ns string, r io.Reader) (data []byte, err error) {
+	path, err = buildPath(path, ns)
+	if err != nil {
+		return
+	}
 	request, err := http.NewRequest(http.MethodPost, ix.url+path, r)
 	if err != nil {
 		return
@@ -133,9 +139,32 @@ func (ix *Index) generateHeaders() {
 	ix.headers = headers
 }
 
-func buildPath(path string, ns string) string {
-	if ns == "" {
-		return path
+// buildPath appends the namespace to the path as a single, percent-encoded segment.
+// The path is returned as it is for the default namespace.
+func buildPath(path string, ns string) (string, error) {
+	if ns == defaultNamespace {
+		return path, nil
 	}
-	return path + "/" + ns
+	if err := validateNamespace(ns); err != nil {
+		return "", err
+	}
+	return path + "/" + url.PathEscape(ns), nil
+}
+
+func validateNamespace(ns string) error {
+	if ns == "." || ns == ".." {
+		return errors.New(`namespace cannot be "." or ".."`)
+	}
+	for i := 0; i < len(ns); i++ {
+		if ns[i] < 0x20 || ns[i] == 0x7f {
+			return errors.New("namespace cannot contain control characters such as tab or new line")
+		}
+	}
+	if strings.ContainsAny(ns, `/\`) {
+		return errors.New(`namespace cannot contain "/" or "\"`)
+	}
+	if strings.Contains(ns, "%") {
+		return errors.New(`namespace cannot contain "%", pass the name as it is, without percent-encoding it`)
+	}
+	return nil
 }

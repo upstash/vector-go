@@ -12,7 +12,7 @@ func (ix *Index) ResumableQueryData(q ResumableQueryData) (scores []VectorScore,
 }
 
 func (ix *Index) resumableQueryDataInternal(q ResumableQueryData, ns string) (scores []VectorScore, handle *ResumableQueryHandle, err error) {
-	data, err := ix.sendJson(buildPath(resumableQueryDataPath, ns), q)
+	data, err := ix.sendJson(resumableQueryDataPath, ns, q)
 	if err != nil {
 		return
 	}
