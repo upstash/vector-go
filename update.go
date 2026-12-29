@@ -10,7 +10,7 @@ func (ix *Index) Update(u Update) (ok bool, err error) {
 }
 
 func (ix *Index) updateInternal(u Update, ns string) (ok bool, err error) {
-	data, err := ix.sendJson(buildPath(updatePath, ns), u)
+	data, err := ix.sendJson(updatePath, ns, u)
 	if err != nil {
 		return
 	}

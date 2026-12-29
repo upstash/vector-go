@@ -13,7 +13,7 @@ func (ix *Index) Range(r Range) (vectors RangeVectors, err error) {
 }
 
 func (ix *Index) rangeInternal(r Range, ns string) (vectors RangeVectors, err error) {
-	data, err := ix.sendJson(buildPath(rangePath, ns), r)
+	data, err := ix.sendJson(rangePath, ns, r)
 	if err != nil {
 		return
 	}
