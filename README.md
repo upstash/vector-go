@@ -15,6 +15,7 @@ This is the HTTP-based Go client for [Upstash](https://upstash.com/) Vector.
 ## Documentation
 
 - [**Reference Documentation**](https://upstash.com/docs/vector/overall/getstarted)
+- [**Examples**](./examples)
 
 ## Installation
 
